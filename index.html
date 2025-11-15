@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TaskFlow — Responsive To-Do</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" role="application" aria-label="Todo app">
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="brand">
+        <div class="logo">TD</div>
+        <div class="brand-text">
+          <h1>TaskFlow</h1>
+          <div class="muted small">Clean & powerful to-do</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn primary" id="newTaskBtn">+ New</button>
+        <button class="btn" id="importBtn" title="Import tasks">Import</button>
+        <button class="btn" id="exportBtn" title="Export tasks">Export</button>
+      </div>
+
+      <div class="stat" id="stats">0 tasks • 0 completed</div>
+      <hr class="divider">
+
+      <div class="muted small">Filters</div>
+      <div class="filter-list">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="active">Active</button>
+        <button class="chip" data-filter="completed">Completed</button>
+        <button class="chip" data-filter="today">Due Today</button>
+      </div>
+
+      <div class="muted small" style="margin-top:10px">Tags</div>
+      <div id="tagList" class="tag-list" aria-hidden></div>
+
+      <div class="sidebar-footer">
+        <button class="btn" id="clearCompleted" title="Remove completed tasks">Clear completed</button>
+        <button class="btn" id="themeToggle" title="Toggle theme">Theme</button>
+        <div class="muted tiny" style="margin-top:8px">Reminders: <span id="notifStatus">unknown</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="add-box">
+          <input id="newTitle" type="text" placeholder="Add task... (Enter)" aria-label="New task">
+          <input id="newSubtasks" type="text" placeholder="subtasks (comma separated)" title="Comma separated subtasks">
+          <select id="newPriority" aria-label="Priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <input id="newDue" type="date" aria-label="Due date">
+          <button class="btn primary" id="addBtn" title="Add task">Add</button>
+        </div>
+
+        <div class="search">
+          <input id="search" type="text" placeholder="Search tasks..." aria-label="Search tasks">
+        </div>
+      </header>
+
+      <div class="controls-row">
+        <div class="chips">
+          <div class="chip" data-sort="priority">Sort: Priority</div>
+          <div class="chip" data-sort="due">Sort: Due</div>
+          <div class="chip" data-sort="created">Sort: Newest</div>
+          <div class="chip" id="clearFilters">Clear</div>
+        </div>
+        <div class="small muted">Progress</div>
+      </div>
+
+      <section class="list-wrap">
+        <div class="list" id="taskList" tabindex="0" aria-live="polite"></div>
+      </section>
+
+      <footer class="progress-wrap" aria-hidden>
+        <div class="progress" id="progressBar" style="width:0%"></div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Edit modal -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true">
+    <div class="card">
+      <h3 id="modalTitle">Edit Task</h3>
+      <div class="modal-form">
+        <input id="editTitle" type="text" placeholder="Task title">
+        <textarea id="editNotes" rows="3" placeholder="Notes (optional)"></textarea>
+        <div class="row">
+          <select id="editPriority"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select>
+          <input id="editDue" type="date">
+          <input id="editTags" type="text" placeholder="tags, comma separated">
+        </div>
+        <input id="editSubtasks" type="text" placeholder="subtasks (comma separated)">
+        <div class="modal-actions">
+          <button class="btn" id="closeModal">Cancel</button>
+          <button class="btn primary" id="saveModal">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <input id="fileInput" type="file" accept="application/json" style="display:none">
+  <script src="app.js"></script>
+</body>
+</html>

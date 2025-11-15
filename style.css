@@ -1,0 +1,133 @@
+/* Reset & base */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#e6eef8;background:linear-gradient(180deg,#071022 0%, #071627 60%);}
+:root{
+  --card:#0b1220; --muted:#94a3b8; --accent1:#7c3aed; --accent2:#06b6d4; --success:#10b981;
+  --glass: rgba(255,255,255,0.03); --radius:12px; --shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+
+/* App container: uses full viewport and fits inside it */
+.app{
+  max-width:1180px;
+  margin:12px auto;
+  height:calc(100vh - 24px); /* ensure fits vertically */
+  display:grid;
+  grid-template-columns:320px 1fr;
+  gap:18px;
+  padding:16px;
+}
+
+/* Sidebar */
+.sidebar{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  min-height:0; /* important for flexbox scrolling */
+  box-shadow:var(--shadow);
+  overflow:auto;
+}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700}
+.brand-text h1{margin:0;font-size:18px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--glass);border:1px solid rgba(255,255,255,0.03);padding:8px 10px;border-radius:10px;cursor:pointer;font-size:13px}
+.btn.primary{background:linear-gradient(90deg,var(--accent1),#5b21b6);color:white;border:none}
+.stat{color:var(--muted);font-size:13px}
+.divider{border:none;height:1px;background:rgba(255,255,255,0.03);margin:10px 0}
+
+.filter-list{display:flex;flex-direction:column;gap:8px}
+.tag-list{display:flex;gap:8px;flex-wrap:wrap}
+.sidebar-footer{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+
+/* Main area (keeps content from overflowing entire page) */
+.main{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  min-height:0; /* critical so children can scroll */
+  box-shadow:var(--shadow);
+}
+
+/* Topbar: compact and responsive */
+.topbar{display:flex;gap:12px;align-items:center}
+.add-box{flex:1;display:flex;gap:8px;align-items:center;min-width:0}
+.add-box input[type=text], .add-box input[type=date], .add-box select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:8px;color:inherit;outline:none;font-size:13px;min-width:0}
+.add-box input::placeholder{color:var(--muted)}
+.add-box input#newSubtasks{flex-basis:160px}
+
+/* Search */
+.search input{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px;border-radius:8px;color:inherit;min-width:160px}
+
+/* Controls row */
+.controls-row{display:flex;justify-content:space-between;align-items:center;padding-top:10px;padding-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);cursor:pointer;font-size:13px}
+.chip.active{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;border:none}
+
+/* List container: scroll only this region */
+.list-wrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.list{flex:1;overflow:auto;padding-right:6px;min-height:0}
+
+/* Task item: compact row, responsive */
+.task{
+  display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);margin-bottom:8px;border:1px solid rgba(255,255,255,0.02);
+}
+.task.dragging{opacity:0.6}
+.left{display:flex;align-items:center;gap:10px}
+.checkbox{width:20px;height:20px;border-radius:6px;border:2px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.checkbox.checked{background:linear-gradient(90deg,var(--success),#059669);border:none}
+.content{min-width:0;flex:1}
+.title{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:var(--muted);font-size:12px;margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{background:rgba(255,255,255,0.03);padding:4px 8px;border-radius:8px;font-size:12px}
+.actions{display:flex;gap:8px;margin-left:8px}
+.icon-btn{background:transparent;border:none;cursor:pointer;padding:6px;border-radius:8px}
+
+/* Subtasks */
+.subtasks{margin-top:8px;padding-left:32px;display:flex;flex-direction:column;gap:6px}
+.subtask{display:flex;gap:8px;align-items:center;font-size:13px}
+.subtask input{transform:scale(0.95)}
+
+/* Progress bar (footer) */
+.progress-wrap{height:12px;background:rgba(255,255,255,0.03);border-radius:999px;margin-top:12px;overflow:hidden}
+.progress{height:100%;background:linear-gradient(90deg,var(--accent1),var(--accent2));width:0%}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.5);padding:12px}
+.modal.open{display:flex}
+.card{background:var(--card);padding:14px;border-radius:10px;max-width:780px;width:100%}
+.modal-form{display:flex;flex-direction:column;gap:8px}
+.modal-form textarea{min-height:72px;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+/* Small sizes and helpers */
+.small{font-size:13px}
+.tiny{font-size:12px}
+.muted{color:var(--muted)}
+
+/* Priority accents */
+.priority-high{color:#ff8b8b}
+.priority-medium{color:#ffd27a}
+.priority-low{color:#9ae6b4}
+
+/* Responsive: collapse sidebar on small screens */
+@media (max-width:940px){
+  .app{grid-template-columns:1fr;gap:12px;padding:12px;height:100vh}
+  .sidebar{order:2;height:auto;max-height:36vh}
+  .main{order:1}
+  .add-box{flex-wrap:wrap}
+  .add-box input#newSubtasks{flex-basis:100%}
+  .search input{min-width:120px}
+  .list-wrap{margin-top:10px}
+}
+
+/* Very small screens: tighten spacing */
+@media (max-width:480px){
+  .brand-text h1{font-size:16px}
+  .btn{padding:6px 8px;font-size:12px}
+  .add-box input, .add-box select{padding:7px;font-size:13px}
+}
